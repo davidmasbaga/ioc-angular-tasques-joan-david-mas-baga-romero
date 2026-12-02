@@ -1,4 +1,6 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Card } from '../card/card.component';
 import { Tasca } from '../../models/tasca.model';
 import { Form } from '../form/form.component';
@@ -12,26 +14,40 @@ import { CriterisCerca, TascaService } from '../../services/tasca.service';
 })
 export class Llista implements OnInit {
   private readonly tascaService = inject(TascaService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly estat = this.tascaService.estat;
+  readonly criterisUrl = signal<CriterisCerca>({ terme: '', categoria: '' });
   titol = 'Les meves tasques';
-  tascaSeleccionada?: Tasca;
 
   ngOnInit(): void {
-    this.tascaService.carregarTot();
+    this.route.queryParamMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((params) => {
+        const criteris: CriterisCerca = {
+          terme: params.get('terme') ?? '',
+          categoria: params.get('categoria') ?? '',
+        };
+
+        this.criterisUrl.set(criteris);
+        this.tascaService.cercar(criteris);
+      });
   }
 
   filtre(filtres: CriterisCerca): void {
-    this.tascaSeleccionada = undefined;
-    this.tascaService.cercar(filtres);
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {
+        terme: filtres.terme || null,
+        categoria: filtres.categoria || null,
+      },
+    });
   }
 
   seleccionarTasca(tasca: Tasca): void {
-    this.tascaSeleccionada = tasca;
-  }
-
-  tancarDetall(): void {
-    this.tascaSeleccionada = undefined;
+    this.router.navigate(['/tasques', tasca.id]);
   }
 
   reintentar(): void {

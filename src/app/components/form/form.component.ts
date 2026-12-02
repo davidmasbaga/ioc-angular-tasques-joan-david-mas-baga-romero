@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Output } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CriterisCerca, TascaService } from '../../services/tasca.service';
 import { HistorialCerquesService } from '../../services/historial-cerques.service';
@@ -25,6 +25,10 @@ export class Form {
     }),
     categoria: new FormControl('', { nonNullable: true }),
   });
+
+  @Input() set criterisInicials(criteris: CriterisCerca) {
+    this.formulari.setValue(criteris, { emitEvent: false });
+  }
 
   get terme(): FormControl<string> {
     

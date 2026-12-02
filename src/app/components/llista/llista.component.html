@@ -1,7 +1,7 @@
 <section class="llista">
   <h1>{{ titol }}</h1>
 
-  <app-form (filtrar)="filtre($event)"></app-form>
+  <app-form [criterisInicials]="criterisUrl()" (filtrar)="filtre($event)"></app-form>
 
   @switch (estat().estat) {
     @case ('carregant') {
@@ -19,26 +19,9 @@
       </p>
 
       @if (estat().tasques.length > 0) {
-        <div class="contingut-llista">
-          <div class="graella-tasques">
-            @for (tasca of estat().tasques; track tasca.id) {
-              <app-card [tasca]="tasca" [seleccionada]="tascaSeleccionada?.id === tasca.id" (seleccionar)="seleccionarTasca($event)"></app-card>
-            }
-          </div>
-
-          @if (tascaSeleccionada) {
-            <aside class="detall">
-              <h2>Detall de la tasca</h2>
-              <h3>{{ tascaSeleccionada.nom }}</h3>
-              <p>{{ tascaSeleccionada.descripcio }}</p>
-              <p><strong>Categoria:</strong> {{ tascaSeleccionada.categoria }}</p>
-              <p><strong>Prioritat:</strong> {{ tascaSeleccionada.prioritat }}/3</p>
-              <button type="button" (click)="tancarDetall()">Tancar detall</button>
-            </aside>
-          } @else {
-            <aside class="detall detall-buit">
-              <p>Selecciona una tasca per veure'n el detall.</p>
-            </aside>
+        <div class="graella-tasques">
+          @for (tasca of estat().tasques; track tasca.id) {
+            <app-card [tasca]="tasca" (seleccionar)="seleccionarTasca($event)"></app-card>
           }
         </div>
       } @else {
