@@ -1,7 +1,7 @@
 
 <article class="card" [class.seleccionada]="seleccionada">
   <h2>{{ tasca.nom }}</h2>
-  
+ 
     
   <app-tag [categoria]="tasca.categoria"></app-tag>
 
@@ -24,6 +24,12 @@
     <strong>Recurrent:</strong>
     {{ tasca.recurrent ? 'Sí' : 'No' }}
   </p>
-
+<section class="button-combo">
   <button type="button" (click)="veureDetall()">Veure detall</button>
+<button type="button" (click)="seleccionarTasca(tasca)"> Ampliar informació</button>
+</section>
+
+  
+
+
 </article>

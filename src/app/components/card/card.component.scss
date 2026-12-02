@@ -36,3 +36,9 @@
   color: #fff;
   cursor: pointer;
 }
+
+.button-combo{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

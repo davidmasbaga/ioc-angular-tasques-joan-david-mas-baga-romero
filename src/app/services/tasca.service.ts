@@ -71,6 +71,18 @@ export class TascaService {
     );
   }
 
+ obtenirTascaPerId(id: string): Observable<Tasca | undefined> {
+  return this.http.get<TascaApiResponse[]>(this.apiUrl).pipe(
+    map(adaptarTasquesApi),
+    map((tasques) => tasques.find((tasca) => tasca.id === id)),
+    catchError((error) => {
+      console.error('Error al carregar la tasca:', error);
+      return of(undefined);
+    }),
+  );
+}
+
+
   private filtrarTasques(tasques: Tasca[], criteris: CriterisCerca): Tasca[] {
     const text = criteris.terme.toLocaleLowerCase();
     return tasques.filter((tasca) => {
@@ -79,4 +91,7 @@ export class TascaService {
       return coincideixText && (!criteris.categoria || tasca.categoria === criteris.categoria);
     });
   }
+
+
+
 }

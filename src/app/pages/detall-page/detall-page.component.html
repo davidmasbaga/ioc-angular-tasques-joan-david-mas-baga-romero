@@ -1,1 +1,45 @@
-<p>detall-page works!</p>
+@if (carregant()) {
+  <p>Carregant tasca...</p>
+} @else if (tasca(); as tasca) {
+  <section>
+    <h2>{{ tasca.nom }}</h2>
+
+    <nav class="pestanyes" aria-label="Seccions del detall">
+      <button
+        type="button"
+        [class.activa]="tabActiva() === 'detall'"
+        (click)="canviarPestanya('detall')"
+      >
+        Detall
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="tabActiva() === 'informacio'"
+        (click)="canviarPestanya('informacio')"
+      >
+        Informació
+      </button>
+
+      <button
+        type="button"
+        [class.activa]="tabActiva() === 'planificacio'"
+        (click)="canviarPestanya('planificacio')"
+      >
+        Planificació
+      </button>
+    </nav>
+
+    @if (tabActiva() === 'detall') {
+      <p>{{ tasca.descripcio }}</p>
+    } @else if (tabActiva() === 'informacio') {
+      <p><strong>Categoria:</strong> {{ tasca.categoria }}</p>
+      <p><strong>Prioritat:</strong> {{ tasca.prioritat }}/3</p>
+    } @else {
+      <p><strong>Data:</strong> {{ tasca.data | date:'dd/MM/yyyy' }}</p>
+      <p><strong>Recurrent:</strong> {{ tasca.recurrent ? 'Sí' : 'No' }}</p>
+    }
+  </section>
+} @else {
+  <p>No s'ha trobat la tasca amb identificador «{{ idTasca }}».</p>
+}

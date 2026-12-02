@@ -1,0 +1,32 @@
+.pestanyes {
+  display: flex;
+  gap: 0.35rem;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid #cbd5e1;
+}
+
+.pestanyes button {
+  padding: 0.55rem 0.9rem;
+  color: #475569;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pestanyes button:hover {
+  color: #1e3a5f;
+  background: #eef4fb;
+}
+
+.pestanyes button.activa {
+  color: #1a365d;
+  background: #dce9f7;
+  
+}
+
+.pestanyes button:focus-visible {
+  outline: 3px solid #93c5fd;
+ 
+}
