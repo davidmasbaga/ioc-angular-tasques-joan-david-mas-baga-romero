@@ -1,13 +1,24 @@
 <a class="enllac-salt" href="#contingut-principal">Salta al contingut principal</a>
 
 <main id="contingut-principal" class="container" tabindex="-1">
- 
+  <nav class="barra-navegacio" aria-label="Navegació principal">
+  <a
+    routerLink="/tasques"
+    routerLinkActive="actiu"
+    [routerLinkActiveOptions]="{ exact: true }"
+  >
+    Tasques
+  </a>
+  <a routerLink="/login" routerLinkActive="actiu">Login</a>
+  <a routerLink="/admin" routerLinkActive="actiu">Admin</a>
+  <a routerLink="/estadistiques" routerLinkActive="actiu">Estadístiques</a>
+</nav>
     <h1>{{ nomApp }}</h1>
 
     <p>
       Aplicació per a gestionar tasques de forma senzilla.
     </p>
-  
+
 
   <section class="content">
     <article class="card">
@@ -26,8 +37,19 @@
       </p>
     </aside>
   </section>
+ 
 
-<app-llista></app-llista>
+  @if (breadcrumbs().length > 0) {
+    <nav class="fil-ariadna" aria-label="Fil d'Ariadna">
+      <span>Inici</span>
+      @for (breadcrumb of breadcrumbs(); track $index) {
+        <span aria-hidden="true">&gt;</span>
+        <span>{{ breadcrumb }}</span>
+      }
+    </nav>
+  }
+
+<router-outlet></router-outlet>
 
   <footer>
     <p>Projecte base llest - fent hot reload</p>

@@ -24,6 +24,8 @@
 
 
 
+
+
 h1 {
   margin-bottom: 0.75rem;
 }
@@ -57,6 +59,43 @@ aside h2 {
 footer {
   margin-top: 2rem;
   padding-top: 1rem;
+}
+
+
+.barra-navegacio{
+  display: flex;
+  flex-direction: row;
+  gap: 2em;
+  padding: 20px 0;
+  justify-content: end;
+
+}
+
+
+.barra-navegacio a {
+  text-decoration: none;
+  color: inherit;
+  padding: 5px 10px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.barra-navegacio a.actiu {
+  color: #07011b;
+  background-color: #abc5e9;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.fil-ariadna {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0;
+  color: #4a5568;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 768px) {
