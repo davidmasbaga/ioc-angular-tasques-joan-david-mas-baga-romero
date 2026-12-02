@@ -1,12 +1,14 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Llista } from './components/llista/llista.component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [Llista],
   selector: 'app-root',
   styleUrl: './app.component.scss',
   templateUrl: './app.component.html',
 })
 export class App {
-  protected readonly title = signal('ioc-angular-tasques-joan-david-mas-baga-romero');
+  protected readonly title = signal('Gestor de tasques');
+  public nomApp = 'Gestor de tasques';
 }

@@ -1,59 +1,41 @@
-# IocAngularTasquesJoanDavidMasBagaRomero
+# Gestor de tasques
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+Aplicació Angular per gestionar tasques amb una API local.
 
-## Development server
+## Versions
 
-To start a local development server, run:
+- Node.js 24
+- npm 11
+- Angular 22
+- Angular CLI 22
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Comandes
 
 ```bash
-ng generate component component-name
+npm install
+npm run api
+npm start
+npm run build
+npm test
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L'API s'executa a `http://localhost:4301` i l'aplicació a `http://localhost:4200`.
 
-```bash
-ng generate --help
-```
+## Branca
 
-## Building
+La branca de treball és `ra3-serveis`.
 
-To build the project run:
+## API
 
-```bash
-ng build
-```
+- Fitxer JSON: `tools/api/tasques.json`
+- Endpoint: `GET` i `POST /tasques`
+- URL base: `http://localhost:4301`
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Serveis
 
-## Running unit tests
+- `TascaService`: fa les peticions HTTP, cerca, reintenta i guarda l'estat de càrrega o error.
+- `HistorialCerquesService`: desa les cerques recents a `localStorage`.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Formulari
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El formulari de cerca usa `ReactiveFormsModule`, té validació mínima, validació asíncrona i historial de cerques.
