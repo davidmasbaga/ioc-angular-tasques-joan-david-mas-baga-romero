@@ -1,1 +1,18 @@
-<p>login-page works!</p>
+<section class="login">
+  <h2>Inici de sessió</h2>
+  <p>Identifica't per accedir a l'àrea d'administració.</p>
+
+  <form [formGroup]="formulari" (ngSubmit)="iniciarSessio()">
+    <label for="correu">Correu electrònic</label>
+    <input id="correu" type="email" formControlName="correu" />
+
+    <label for="contrasenya">Contrasenya</label>
+    <input id="contrasenya" type="password" formControlName="contrasenya" />
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <button type="submit">Iniciar sessió</button>
+  </form>
+</section>

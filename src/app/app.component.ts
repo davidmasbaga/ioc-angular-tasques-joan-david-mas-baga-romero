@@ -8,6 +8,7 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter } from 'rxjs';
+import { AuthService } from './services/auth.service';
 
 
 @Component({
@@ -22,6 +23,8 @@ export class App {
   protected readonly title = signal('Gestor de tasques');
   public nomApp = 'Gestor de tasques';
   public breadcrumbs = signal<string[]>([]);
+  private readonly authService = inject(AuthService)
+  readonly usuari = this.authService.usuari
 
   constructor() {
     this.actualitzaBreadcrumbs();
@@ -47,4 +50,10 @@ export class App {
 
     this.breadcrumbs.set(breadcrumbs);
   }
+
+  tancarSessio(){
+    this.authService.tancarSessio();
+    this.router.navigate(['/tasques']);
+  }
+
 }

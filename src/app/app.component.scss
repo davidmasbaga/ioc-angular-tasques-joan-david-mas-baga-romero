@@ -98,6 +98,27 @@ footer {
   font-size: 0.9rem;
 }
 
+.sessio {
+  align-self: center;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.boto-sortir {
+  padding: 0.35rem 0.65rem;
+  color: #ce011d;
+  background: #fff;
+  border: 1px solid #ce011d;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.boto-sortir:hover {
+  background: #eef4fb;
+}
+
+
 @media (max-width: 768px) {
   .container {
     padding: 1rem;

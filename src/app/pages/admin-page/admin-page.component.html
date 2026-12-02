@@ -1,1 +1,8 @@
-<p>admin-page works!</p>
+<section class="admin">
+  <h2>Àrea d'administració</h2>
+  <p>Has accedit correctament a una ruta protegida.</p>
+
+  @if (usuari(); as usuari) {
+    <p><strong>Usuari autenticat:</strong> {{ usuari }}</p>
+  }
+</section>

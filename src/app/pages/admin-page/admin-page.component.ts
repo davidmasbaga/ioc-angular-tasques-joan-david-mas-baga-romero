@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   imports: [],
@@ -6,4 +7,9 @@ import { Component } from '@angular/core';
   styleUrl: './admin-page.component.scss',
   templateUrl: './admin-page.component.html',
 })
-export class AdminPage {}
+export class AdminPage {
+private readonly authService = inject(AuthService);
+
+readonly usuari=  this.authService.usuari
+
+}

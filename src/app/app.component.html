@@ -9,9 +9,17 @@
   >
     Tasques
   </a>
-  <a routerLink="/login" routerLinkActive="actiu">Login</a>
-  <a routerLink="/admin" routerLinkActive="actiu">Admin</a>
+    <a routerLink="/admin" routerLinkActive="actiu">Admin</a>
   <a routerLink="/estadistiques" routerLinkActive="actiu">Estadístiques</a>
+
+  @if (usuari(); as usuari) {
+  <span class="sessio">Sessió: {{ usuari }}</span>
+  <button type="button" class="boto-sortir" (click)="tancarSessio()">
+    Tancar sessió
+  </button>
+} @else {
+  <a routerLink="/login" routerLinkActive="actiu">Login</a>
+}
 </nav>
     <h1>{{ nomApp }}</h1>
 
