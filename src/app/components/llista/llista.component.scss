@@ -11,10 +11,17 @@
   align-items: start;
 }
 
-.graella-tasques {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-  gap: 1rem;
+.viewport-tasques {
+  height: 680px;
+  border: 1px solid #d7e0e8;
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.fila-virtual {
+  height: 340px;
+  box-sizing: border-box;
+  padding: 0.5rem;
 }
 
 .detall,

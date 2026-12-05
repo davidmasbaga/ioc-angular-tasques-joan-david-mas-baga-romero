@@ -2,40 +2,59 @@
 
 Aplicació Angular per gestionar tasques amb una API local.
 
-## Versions
-
-- Node.js 24
-- npm 11
-- Angular 22
-- Angular CLI 22
-
-## Comandes
+## Com executar el projecte
 
 ```bash
 npm install
 npm run api
 npm start
-npm run build
-npm test
 ```
 
-L'API s'executa a `http://localhost:4301` i l'aplicació a `http://localhost:4200`.
+L'aplicació s'obre a `http://localhost:4200` i l'API funciona al port `4302`.
 
-## Branca
+Per crear el build de producció i veure els chunks:
 
-La branca de treball és `ra3-serveis`.
+```bash
+npm run build -- --named-chunks
+```
 
-## API
+## Rutes
 
-- Fitxer JSON: `tools/api/tasques.json`
-- Endpoint: `GET` i `POST /tasques`
-- URL base: `http://localhost:4301`
+ `/tasques`  llista i cerca de tasques 
+ `/tasques/:id`  detall d'una tasca 
+ `/login`  inici de sessió 
+ `/admin`  zona protegida 
+ `/estadistiques`  resum de les tasques 
 
-## Serveis
+Hi ha més informació de les rutes i les carpetes a [docs/navegacio.md](docs/navegacio.md).
 
-- `TascaService`: fa les peticions HTTP, cerca, reintenta i guarda l'estat de càrrega o error.
-- `HistorialCerquesService`: desa les cerques recents a `localStorage`.
+## Login
 
-## Formulari
+La ruta `/admin` està protegida amb un guard. Si no hi ha sessió, es redirigeix a login amb `returnUrl`.
 
-El formulari de cerca usa `ReactiveFormsModule`, té validació mínima, validació asíncrona i historial de cerques.
+Credencials de prova:
+
+```text
+Correu: admin@tasques.cat
+Pass: angular2026
+```
+
+## Rendiment
+
+- `Llista` i `Card` declaren `ChangeDetectionStrategy.OnPush`.
+- La llista fa servir Angular CDK i `cdk-virtual-scroll-viewport`.
+- El resum d'estadístiques es carrega amb `@defer`.
+- La secció d'administració es carrega amb `loadChildren` i es fa preloading amb `PreloadAllModules`.
+
+## Build de producció
+
+Build fet amb `npm run build -- --named-chunks`.
+
+- Mida inicial: `308.64 kB` raw i `86.09 kB` de transfer
+- Chunks lazy principals:
+  - `tasques-page-component`: `39.95 kB`.
+  - `detall-page-component`: `3.40 kB`.
+  - `login-page-component`: `2.47 kB`.
+  - `estadistiques-page-component`: `1.21 kB`.
+  - `estadistiques-cataleg-component`: `1.03 kB` (`@defer`).
+  - `admin-routes`: `790 bytes` (`loadChildren`).

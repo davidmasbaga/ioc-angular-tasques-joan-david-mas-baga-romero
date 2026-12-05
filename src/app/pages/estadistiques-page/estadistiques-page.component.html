@@ -1,1 +1,10 @@
-<p>estadistiques-page works!</p>
+<section class="pagina-estadistiques">
+  <h2>Estadístiques</h2>
+   @defer (on viewport) {
+    <app-estadistiques-cataleg [tasques]="tascaService.estat().tasques" />
+  } @placeholder {
+    <p class="placeholder">El resum es carregarà</p>
+  } @loading (minimum 300ms) {
+    <p>Carregant estadístiques...</p>
+  }
+</section>

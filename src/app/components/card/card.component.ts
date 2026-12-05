@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, EventEmitter, inject, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { Tag } from '../tag/tag.component';
 import { Tasca } from '../../models/tasca.model';
@@ -9,6 +9,7 @@ import { DatePipe } from '@angular/common';
   selector: 'app-card',
   styleUrl: './card.component.scss',
   templateUrl: './card.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Card {
   @Input({ required: true }) tasca!: Tasca;

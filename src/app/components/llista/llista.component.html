@@ -19,11 +19,18 @@
       </p>
 
       @if (estat().tasques.length > 0) {
-        <div class="graella-tasques">
-          @for (tasca of estat().tasques; track tasca.id) {
+        <cdk-virtual-scroll-viewport
+          [itemSize]="alcadaFila"
+          class="viewport-tasques"
+          aria-label="Llista virtualitzada de tasques"
+        >
+          <div
+            *cdkVirtualFor="let tasca of estat().tasques; trackBy: trackById"
+            class="fila-virtual"
+          >
             <app-card [tasca]="tasca" (seleccionar)="seleccionarTasca($event)"></app-card>
-          }
-        </div>
+          </div>
+        </cdk-virtual-scroll-viewport>
       } @else {
         <p class="missatge-buit">No s'ha trobat cap tasca.</p>
       }
