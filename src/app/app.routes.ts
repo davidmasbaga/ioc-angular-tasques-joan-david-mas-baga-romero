@@ -26,13 +26,13 @@ export const routes: Routes = [
     data: { breadcrumb: 'Inici de sessió' },
   },
    {
-    path: 'admin',
-    canActivate: [authGuard],
-    loadComponent: () =>
-      import('./pages/admin-page/admin-page.component')
-        .then((m) => m.AdminPage),
-    data: { breadcrumb: 'Administració' },
+  path: 'admin',
+  canActivate: [authGuard],
+  loadChildren: () =>
+    import('./features/admin/admin.routes').then((m) => m.ADMIN_ROUTES),
+  data: { breadcrumb: 'Administració' },
   },
+
    {
     path: 'estadistiques',
     loadComponent: () =>
